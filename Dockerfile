@@ -49,4 +49,7 @@ ENV HF_HUB_ENABLE_HF_TRANSFER="1"
 ENV VLLM_WORKER_MULTIPROC_METHOD="spawn"
 
 # ── Entrypoint ────────────────────────────────────────────────────────────────
-CMD ["/app/src/start.sh"]
+# Override the base image ENTRYPOINT ("vllm serve") with our own startup script.
+# Without this, CMD ["/app/src/start.sh"] would be passed as the MODEL argument
+# to vllm serve, causing vLLM to try loading start.sh as a model config JSON.
+ENTRYPOINT ["/app/src/start.sh"]
