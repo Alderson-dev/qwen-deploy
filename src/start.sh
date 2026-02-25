@@ -29,8 +29,9 @@ echo " Proxy port         : ${PORT}"
 echo "============================================================"
 
 # ── Build vLLM argument array ──────────────────────────────────────────────────
+# Model is a positional argument in vLLM ≥ 0.13 (--model flag is deprecated).
 VLLM_ARGS=(
-    "--model"                   "${MODEL_NAME}"
+    "${MODEL_NAME}"
     "--port"                    "${VLLM_PORT}"
     "--host"                    "127.0.0.1"
     "--tensor-parallel-size"    "${TENSOR_PARALLEL_SIZE}"
@@ -40,11 +41,6 @@ VLLM_ARGS=(
     "--enable-auto-tool-choice"
     "--tool-call-parser"        "qwen3_coder"
     "--served-model-name"       "${SERVED_MODEL_NAME}"
-)
-
-# Sampling defaults recommended by Qwen team
-VLLM_ARGS+=(
-    "--temperature"             "1.0"
 )
 
 # FP8 KV cache (only supported on Hopper+ GPUs; safe to leave on for H100)
